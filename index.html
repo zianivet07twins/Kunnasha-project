@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كُنّاش الفوائد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+
+  <header class="hero">
+    <svg class="orn" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="#c49b5a" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M50 8v84M8 50h84M20 20l60 60M80 20L20 80"/>
+        <circle cx="50" cy="50" r="10"/>
+      </g>
+    </svg>
+    <h1>كُنّاش الفوائد</h1>
+    <p>أداةُ اقتناصِ الفوائد · خمسُ خطوات</p>
+  </header>
+
+  <!-- ١ المفتاح -->
+  <section class="step" id="step1">
+    <button class="step-head" type="button" data-n="1">
+      <span class="badge" id="badge1">١</span>
+      <span class="titles"><b>أضف مفتاح الذكاء الاصطناعي</b><small id="sub1">من console.anthropic.com</small></span>
+    </button>
+    <div class="step-body">
+      <label for="apiKey">مفتاح Claude API</label>
+      <input id="apiKey" type="password" dir="ltr" placeholder="sk-ant-..." autocomplete="off">
+      <label class="check"><input id="rememberKey" type="checkbox" checked> تذكّر المفتاح في هذا المتصفح فقط</label>
+      <p class="hint">المفتاح لا يغادر جهازك إلا في طلبات مباشرة إلى Anthropic.</p>
+      <button class="btn" id="saveKey" type="button">حفظ ومتابعة</button>
+    </div>
+  </section>
+
+  <!-- ٢ الكتاب -->
+  <section class="step locked" id="step2">
+    <button class="step-head" type="button" data-n="2">
+      <span class="badge" id="badge2">٢</span>
+      <span class="titles"><b>ارفع كتابًا (EPUB)</b><small id="sub2">ملف بصيغة .epub</small></span>
+    </button>
+    <div class="step-body">
+      <label class="drop" for="epubFile">
+        <span>اضغط لاختيار ملف EPUB</span>
+        <input id="epubFile" type="file" accept=".epub,application/epub+zip">
+      </label>
+      <p class="hint" id="epubInfo"></p>
+    </div>
+  </section>
+
+  <!-- ٣ التخصيص -->
+  <section class="step locked" id="step3">
+    <button class="step-head" type="button" data-n="3">
+      <span class="badge" id="badge3">٣</span>
+      <span class="titles"><b>تخصيص الكُنّاش</b><small id="sub3">طول ٤٠–٦٠٠ حرف · ٢٥ فائدة (حتى ٢٥)</small></span>
+    </button>
+    <div class="step-body">
+      <div class="grid2">
+        <div><label for="minLen">أقل طول (حرف)</label><input id="minLen" type="number" min="10" max="2000" value="40"></div>
+        <div><label for="maxLen">أكبر طول (حرف)</label><input id="maxLen" type="number" min="20" max="3000" value="600"></div>
+      </div>
+      <label for="count">عدد الفوائد (حتى ٢٥)</label>
+      <input id="count" type="number" min="1" max="25" value="25">
+      <label for="model">النموذج</label>
+      <select id="model">
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (متوازن)</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (أسرع وأرخص)</option>
+        <option value="claude-opus-5-5">Claude Opus 5.5 (أدق)</option>
+      </select>
+      <button class="btn" id="saveSettings" type="button">متابعة</button>
+    </div>
+  </section>
+
+  <!-- ٤ الاستخراج -->
+  <section class="step locked" id="step4">
+    <button class="step-head" type="button" data-n="4">
+      <span class="badge" id="badge4">٤</span>
+      <span class="titles"><b>استخرِج وعايِن</b><small id="sub4">قلبُ الكُنّاش — نصٌّ وبطاقةٌ كما صُمّمت</small></span>
+    </button>
+    <div class="step-body">
+      <div class="row">
+        <button class="btn" id="startBtn" type="button">ابدأ الاستخراج</button>
+        <button class="btn ghost" id="stopBtn" type="button" hidden>إيقاف</button>
+      </div>
+      <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+      <p class="hint" id="status"></p>
+      <div id="cards"></div>
+      <button class="btn" id="toShare" type="button" hidden>انتقل إلى النشر</button>
+    </div>
+  </section>
+
+  <!-- ٥ النشر -->
+  <section class="step locked" id="step5">
+    <button class="step-head" type="button" data-n="5">
+      <span class="badge" id="badge5">٥</span>
+      <span class="titles"><b>انشرها</b><small id="sub5">في المعاينة: زرّ المشاركة (إكس · إنستغرام)</small></span>
+    </button>
+    <div class="step-body">
+      <div id="shareList"></div>
+    </div>
+  </section>
+
+  <p class="foot">🛡️ نقلٌ حرفيّ — صفر توليد. لا يُنشر شيءٌ إلا بضغطتك.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="js/verify.js"></script>
+<script src="js/epub.js"></script>
+<script src="js/claude.js"></script>
+<script src="js/card.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
