@@ -1,0 +1,6 @@
+{
+  "rewrites": [{ "source": "/", "destination": "/kunnash.html" }],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
